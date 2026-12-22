@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NEXUS Pre-HB-Q10 Pathway</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEX•US Pre-HB-Q10 Pathway</title>
+<meta name="description" content="Six sequenced field foundations to lock before HB-Q10 Field Proof opens.">
 <meta name="theme-color" content="#00ff87">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pre-HB-Q10">
-<link rel="manifest" href="data:application/json,{"name":"NEXUS Pre-HB-Q10 Pathway","short_name":"Pre-HB-Q10","start_url":".","display":"standalone","background_color":"#0a0a0f","theme_color":"#00ff87","icons":[{"src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><circle cx='50' cy='50' r='38' fill='none' stroke='%2300ff87' stroke-width='5'/><path d='M30 50 L45 65 L72 32' fill='none' stroke='%2360efff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>","sizes":"192x192","type":"image/svg+xml"}]}">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' fill='%23000'/><circle cx='90' cy='90' r='70' fill='none' stroke='%2300ff87' stroke-width='8'/><path d='M55 90 L80 115 L130 55' fill='none' stroke='%2360efff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root {
     --green: #00ff87;
@@ -19,7 +22,7 @@
     --bg: #0a0a0f;
     --card: #111118;
     --text: #e6edf3;
-    --muted: #8b949e;
+    --muted: #a7b0ba;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -45,10 +48,20 @@
     font-size: clamp(1.7rem, 5vw, 2.6rem);
     background: linear-gradient(90deg, var(--green), var(--cyan));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   header .sub { color: var(--cyan); letter-spacing: 1.2px; font-size: 0.9rem; }
+  header .how {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 620px;
+    margin: 14px auto 0;
+  }
   .progress-wrap { margin: 22px 0 18px; text-align: center; }
   .ring-wrap {
     display: inline-flex;
@@ -77,6 +90,18 @@
   .bar { height: 10px; background: #1c1c26; border-radius: 5px; overflow: hidden; margin: 8px 0; }
   .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--yellow)); transition: width 0.5s ease; }
   .prog-text { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .next-up {
+    margin: 16px auto 0;
+    max-width: 620px;
+    padding: 12px 16px;
+    border: 1px solid rgba(96,239,255,0.35);
+    border-radius: 12px;
+    background: rgba(96,239,255,0.06);
+    color: var(--text);
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+  .next-up strong { color: var(--cyan); }
   .steps { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
   .step {
     background: var(--card);
@@ -84,10 +109,11 @@
     border-radius: 12px;
     padding: 16px 18px;
     position: relative;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
   }
   .step.done { border-color: var(--green); box-shadow: 0 0 16px rgba(0,255,135,0.15); }
-  .step.locked { opacity: 0.55; pointer-events: none; }
+  .step.current { border-color: rgba(96,239,255,0.65); box-shadow: 0 0 16px rgba(96,239,255,0.14); }
+  .step.locked { opacity: 0.55; }
   .step .num {
     position: absolute;
     top: 14px; right: 14px;
@@ -99,28 +125,41 @@
     font-weight: 700; font-size: 0.85rem;
   }
   .step.done .num { background: var(--green); color: #000; }
-  .step h3 { color: #fff; margin-bottom: 4px; font-size: 1.15rem; }
+  .step h3 { color: #fff; margin-bottom: 4px; font-size: 1.15rem; padding-right: 36px; }
   .step .tag { color: var(--cyan); font-size: 0.75rem; letter-spacing: 0.6px; margin-bottom: 8px; font-weight: 600; }
   .step p { color: var(--muted); font-size: 0.92rem; line-height: 1.45; margin-bottom: 12px; }
-  .step a {
+  .step .open {
     color: var(--green);
     text-decoration: none;
     font-weight: 600;
+    display: inline-block;
+    padding: 11px 0;
+    min-height: 44px;
   }
-  .step a:hover { text-decoration: underline; }
+  .step .open:hover { text-decoration: underline; }
+  .step .open[aria-disabled="true"] {
+    color: var(--muted);
+    pointer-events: none;
+    text-decoration: none;
+  }
   .btn {
+    display: block;
     background: transparent;
     border: 2px solid var(--pink);
     color: var(--pink);
-    padding: 8px 16px;
+    padding: 12px 16px;
+    min-height: 44px;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.9rem;
     margin-top: 4px;
+    font-family: inherit;
   }
-  .btn:hover { background: var(--pink); color: #000; }
-  .btn.done { border-color: var(--green); color: var(--green); cursor: default; }
+  .btn:hover:not(:disabled) { background: var(--pink); color: #000; }
+  .btn.done { border-color: var(--green); color: var(--green); }
+  .btn.done:hover { background: var(--green); color: #000; }
+  .btn:disabled { border-color: #333; color: var(--muted); cursor: default; }
   .unlock {
     margin: 28px 0;
     padding: 28px 20px;
@@ -132,7 +171,7 @@
   }
   .unlock.show { display: block; animation: glow 2.2s infinite; }
   .unlock h2 { color: var(--yellow); margin-bottom: 8px; }
-  .unlock p { color: var(--muted); margin-bottom: 16px; }
+  .unlock p { color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
   .big {
     display: inline-block;
     background: linear-gradient(90deg, var(--green), var(--cyan));
@@ -143,24 +182,62 @@
     font-weight: 700;
     font-size: 1.05rem;
   }
+  .reset-row { text-align: center; margin: 8px 0 0; }
+  .reset {
+    background: transparent;
+    border: 1px solid #333;
+    color: var(--muted);
+    padding: 11px 14px;
+    min-height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  .reset:hover { border-color: var(--pink); color: var(--pink); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    background: #111118;
+    border: 1px solid var(--green);
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 5;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
   @keyframes glow {
     0%,100% { box-shadow: 0 0 18px rgba(0,255,135,0.25); }
     50% { box-shadow: 0 0 36px rgba(0,255,135,0.55); }
   }
-  footer { text-align: center; color: #444; font-size: 0.8rem; margin-top: 36px; }
+  footer { text-align: center; color: #6b7682; font-size: 0.8rem; line-height: 1.55; margin-top: 36px; }
+  footer .fine { font-size: 0.68rem; color: #4c5560; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) {
+    .unlock.show { animation: none; }
+    .fill, .ring-fg, .toast { transition: none; }
+  }
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
+<canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
-    <h1>NEXUS Pre-HB-Q10 Pathway</h1>
+    <h1 id="title">NEX•US Pre-HB-Q10 Pathway</h1>
     <div class="sub">HOOD BOSS · SEQUENCED FIELD FOUNDATION · AntManThePro</div>
+    <p class="how">Work the six foundations in order. Open each one, review it for real, then mark it reviewed to unlock the next. Lock all six and HB-Q10 Field Proof opens.</p>
   </header>
 
   <div class="progress-wrap">
-    <div class="ring-wrap">
-      <svg width="110" height="110" viewBox="0 0 110 110">
+    <div class="ring-wrap" role="img" aria-label="Pathway progress">
+      <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
         <defs>
           <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#00ff87"/>
@@ -172,101 +249,154 @@
       </svg>
       <div class="ring-label" id="ringLabel">0%</div>
     </div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <div class="prog-text" id="prog">0 / 5 foundations locked</div>
+    <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <div class="prog-text" id="prog" aria-live="polite">0 / 6 foundations locked</div>
+    <div class="next-up" id="nextUp" aria-live="polite"></div>
   </div>
 
   <div class="steps" id="steps"></div>
 
   <div class="unlock" id="unlock">
     <h2>FOUNDATIONS LOCKED</h2>
-    <p>Photo discipline, ownership, and field process complete. HB-Q10 is open.</p>
-    <a class="big" href="https://hb-cect-orientation.netlify.app/" target="_blank">Enter HB-Q10 Field Proof →</a>
+    <p>Photo discipline, ownership, safety, and field process complete. HB-Q10 is open.</p>
+    <a class="big" href="https://hb-cect-orientation.netlify.app/" target="_blank" rel="noopener noreferrer">Enter HB-Q10 Field Proof →</a>
+  </div>
+
+  <div class="reset-row">
+    <button type="button" class="reset" id="reset">Reset progress on this phone</button>
   </div>
 
   <footer>
-    NEXUS // Sequenced Gate · Progress stored locally in this browser only.
+    NEX•US // Sequenced Gate · Progress is stored locally in this browser only — it is a personal checklist, not a training record or certification.
+    <br>Training aid only: it does not replace official standards, AHJ direction, company SOPs, SDS instructions, OSHA requirements, equipment manuals, or formal certification.
+    <div class="fine">Fine print, because every gate needs one: tap the big title five times and the six foundation ants do a victory parade across the particles. No grease was consulted, no duct was harmed, and the parade does not mark anything reviewed for you. 🐜</div>
   </footer>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const STEPS = [
   {
     id: 'academy',
     title: 'Hood Boss Academy',
-    tag: 'TECH - TRAINING',
-    desc: 'The class. This manual is the checkbox copy.',
+    tag: 'STEP 1 · TECH - TRAINING',
+    desc: 'The class. Path-specific technician onboarding, experienced-tech development, QA inspection, photo discipline, and field sign-off in one mobile training portal.',
     url: 'https://hbacademy.netlify.app/'
   },
   {
     id: 'mytechpix',
     title: 'MyTechPix Guide',
-    tag: 'TECH - PHOTOS',
-    desc: 'How to shoot Blue / Green / Red on the phone.',
+    tag: 'STEP 2 · TECH - PHOTOS',
+    desc: 'How to shoot Blue / Green / Red on the phone: Blue before you clean, Green after you finish, Red only if there is a problem.',
     url: 'https://mytechpix-guide-for-techs.netlify.app/'
   },
   {
     id: 'playbook',
     title: 'Field Tech Playbook',
-    tag: 'TECH - ON THE JOB',
-    desc: 'Photos, defects, white glove, leave-the-job gate.',
-    url: 'https://hood-boss-field-playbook-4001xvgm9-antmanthepros-projects.vercel.app/'
+    tag: 'STEP 3 · TECH - ON THE JOB',
+    desc: 'Must-take photos, how to shoot defects, white glove, safety, and the leave-the-job gate.',
+    url: 'https://hb-field-playbook.netlify.app/'
   },
   {
     id: 'teamlead',
-    title: 'Team Leader Briefing',
-    tag: 'TECH - OWNERSHIP · BEFORE HB-Q10',
-    desc: 'Ownership, communication under pressure, documentation that protects the job, safety standards, coaching the crew.',
+    title: 'Technician Team Lead Path',
+    tag: 'STEP 4 · TECH - OWNERSHIP · BEFORE HB-Q10',
+    desc: 'Ownership, communication under pressure, documentation that protects the job, safety standards, and coaching the crew.',
     url: 'https://hb-team-leader.netlify.app/#briefing'
   },
   {
-    id: 'cect',
-    title: 'CECT Photo Standards',
-    tag: 'TECH - PHOTO FOUNDATION · BEFORE HB-Q10',
-    desc: 'Documentation & photo standards. Blue/Green/Red workflow, 15 categories, timestamp integrity, truck card.',
-    url: 'https://6ac817c9204428214a874d3f--cect-photo-standards.netlify.app'
+    id: 'mtp',
+    title: 'MTP QA Standards',
+    tag: 'STEP 5 · TECH - PHOTO FOUNDATION · BEFORE HB-Q10',
+    desc: 'Portal color code, Blue and Green evidence sets, and the QA flags that block checkout. Pass both quizzes in there to unlock the truck card.',
+    url: 'https://mtp-qa-standards.netlify.app/'
+  },
+  {
+    id: 'safety',
+    title: 'KEC General Safety Meeting',
+    tag: 'STEP 6 · TECH - SAFETY · BEFORE HB-Q10',
+    desc: 'Ladder and roof, chemical hazards, driving, surroundings, and job-site completion. Stay safe, stay sharp.',
+    url: 'https://hood-boss-monthly-meeting.netlify.app/'
   }
 ];
 
-const KEY = 'nexus_pre_hbq10_v1';
-let state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const KEY = 'nexus_pre_hbq10_v2';
+const OLD_KEY = 'nexus_pre_hbq10_v1';
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function loadState() {
+  try {
+    const current = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (current && typeof current === 'object') return current;
+  } catch (e) { /* fall through to migration */ }
+  try {
+    const old = JSON.parse(localStorage.getItem(OLD_KEY) || '{}');
+    if (old && typeof old === 'object') {
+      // Carry v1 progress forward; the old CECT step is today's MTP QA Standards.
+      const migrated = {};
+      ['academy', 'mytechpix', 'playbook', 'teamlead'].forEach(id => {
+        if (old[id]) migrated[id] = true;
+      });
+      if (old.cect || old.mtp) migrated.mtp = true;
+      if (old.safety) migrated.safety = true;
+      return migrated;
+    }
+  } catch (e) { /* corrupted storage starts clean */ }
+  return {};
+}
+
+function sanitize(raw) {
+  const clean = {};
+  for (const s of STEPS) {
+    if (!raw[s.id]) break;
+    clean[s.id] = true;
+  }
+  return clean;
+}
+
+let state = sanitize(loadState());
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: progress just won't persist */ }
+}
+
+let toastTimer = null;
+function toast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
 
 function render() {
   const container = document.getElementById('steps');
   container.innerHTML = '';
   let doneCount = 0;
+  let nextIndex = -1;
+
   STEPS.forEach((s, i) => {
     const done = !!state[s.id];
     if (done) doneCount++;
-    const prevDone = i === 0 || !!state[STEPS[i-1].id];
+    const prevDone = i === 0 || !!state[STEPS[i - 1].id];
     const locked = !prevDone && !done;
-    const el = document.createElement('div');
-    el.className = 'step' + (done ? ' done' : '') + (locked ? ' locked' : '');
+    const current = !done && !locked;
+    if (current && nextIndex === -1) nextIndex = i;
+
+    const el = document.createElement('section');
+    el.className = 'step' + (done ? ' done' : '') + (locked ? ' locked' : '') + (current ? ' current' : '');
     el.innerHTML = `
-      <div class="num">${done ? '✓' : i+1}</div>
+      <div class="num" aria-hidden="true">${done ? '✓' : i + 1}</div>
       <div class="tag">${s.tag}</div>
       <h3>${s.title}</h3>
       <p>${s.desc}</p>
-      <a href="${s.url}" target="_blank">Open →</a><br>
-      <button class="btn ${done ? 'done' : ''}" ${done || locked ? 'disabled' : ''} data-id="${s.id}">
-        ${done ? 'Reviewed ✓' : locked ? 'Locked' : 'Mark as Reviewed'}
+      <a class="open" ${locked ? 'aria-disabled="true"' : 'href="' + s.url + '" target="_blank" rel="noopener noreferrer"'}>${locked ? 'Locked — finish Step ' + i + ' first' : 'Open →'}</a>
+      <button type="button" class="btn ${done ? 'done' : ''}" ${locked ? 'disabled' : ''} data-id="${s.id}" data-index="${i}">
+        ${done ? 'Reviewed ✓ — tap to undo' : locked ? 'Locked' : 'Mark as Reviewed'}
       </button>
     `;
     container.appendChild(el);
   });
-
-  const safety = document.createElement('div');
-  safety.className = 'step';
-  safety.innerHTML = `
-    <div class="num">7</div>
-    <div class="tag">TECH - SAFETY</div>
-    <h3>KEC Safety Meeting</h3>
-    <p>General safety meeting plate. (URL pending)</p>
-    <a href="#" onclick="alert('Safety meeting URL not yet confirmed.'); return false;">Open →</a>
-  `;
-  container.appendChild(safety);
 
   const total = STEPS.length;
   const pct = Math.round(doneCount / total * 100);
@@ -278,22 +408,75 @@ function render() {
   document.getElementById('ring').style.strokeDashoffset = circ - (circ * pct / 100);
   document.getElementById('ringLabel').textContent = pct + '%';
   document.getElementById('unlock').classList.toggle('show', doneCount === total);
+
+  const nextUp = document.getElementById('nextUp');
+  if (doneCount === total) {
+    nextUp.innerHTML = '<strong>All six locked.</strong> HB-Q10 Field Proof is open below. Go prove it.';
+  } else if (nextIndex >= 0) {
+    nextUp.innerHTML = '<strong>Next up:</strong> Step ' + (nextIndex + 1) + ' — ' + STEPS[nextIndex].title + '. Open it, review it, mark it reviewed.';
+  }
 }
 
 document.getElementById('steps').addEventListener('click', e => {
   const btn = e.target.closest('button[data-id]');
   if (!btn || btn.disabled) return;
   const id = btn.dataset.id;
-  state[id] = true;
+  const index = Number(btn.dataset.index);
+  if (state[id]) {
+    // Undoing a step re-locks everything after it, so the sequence stays honest.
+    STEPS.slice(index).forEach(s => { delete state[s.id]; });
+    toast('Step ' + (index + 1) + ' undone — later steps re-locked.');
+  } else {
+    state[id] = true;
+    toast(index === STEPS.length - 1
+      ? 'All six foundations locked. HB-Q10 is open. 🔥'
+      : 'Step ' + (index + 1) + ' locked. Step ' + (index + 2) + ' is open.');
+  }
   save();
   render();
 });
 
+document.getElementById('reset').addEventListener('click', () => {
+  if (!Object.keys(state).length) {
+    toast('Nothing to reset — progress is already at zero.');
+    return;
+  }
+  if (confirm('Reset all six foundations on this phone? This only clears this browser.')) {
+    state = {};
+    save();
+    render();
+    toast('Progress reset. Step 1 is open.');
+  }
+});
+
+// Easter egg: tap the title five times for the foundation-ant parade.
+let titleTaps = 0;
+let titleTapTimer = null;
+document.getElementById('title').addEventListener('click', () => {
+  titleTaps++;
+  clearTimeout(titleTapTimer);
+  titleTapTimer = setTimeout(() => { titleTaps = 0; }, 2500);
+  if (titleTaps >= 5) {
+    titleTaps = 0;
+    antParade();
+    toast('🐜🐜🐜 Six foundation ants, reporting for duty. 🐜🐜🐜');
+  }
+});
+
 const canvas = document.getElementById('bg');
 const ctx = canvas.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let progress = 0;
 let particles = [];
+let paradeUntil = 0;
+
+function antParade() {
+  paradeUntil = Date.now() + 4000;
+  for (let i = 0; i < 60; i++) particles.push(new P(true));
+}
+
 function updateParticles() {
+  if (Date.now() < paradeUntil) return;
   const target = 40 + Math.round(progress * 80);
   while (particles.length < target) particles.push(new P());
   while (particles.length > target) particles.pop();
@@ -305,22 +488,26 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 class P {
-  constructor() { this.reset(); }
-  reset() {
+  constructor(burst) { this.reset(burst); }
+  reset(burst) {
     this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 0.6;
-    this.vy = (Math.random() - 0.5) * 0.6;
+    this.y = burst ? canvas.height + Math.random() * 40 : Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * (burst ? 2.4 : 0.6);
+    this.vy = burst ? -(1 + Math.random() * 2.4) : (Math.random() - 0.5) * 0.6;
     this.s = Math.random() * 1.8 + 0.4;
-    this.c = Math.random() > 0.5 ? '#00ff87' : '#60efff';
+    this.c = ['#00ff87', '#60efff', '#ffcc00', '#ff0080'][Math.floor(Math.random() * 4)];
     this.a = Math.random() * 0.4 + 0.15;
   }
   update() {
     this.x += this.vx; this.y += this.vy;
-    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+    if (this.x < 0 || this.x > canvas.width || this.y < -10 || this.y > canvas.height + 50) this.reset(false);
   }
 }
 function loop() {
+  if (paradeUntil && Date.now() > paradeUntil) {
+    paradeUntil = 0;
+    updateParticles();
+  }
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const intensity = 0.3 + progress * 0.7;
   particles.forEach(p => {
@@ -331,6 +518,7 @@ function loop() {
     ctx.globalAlpha = p.a * intensity;
     ctx.fill();
   });
+  ctx.globalAlpha = 1;
   if (progress > 0.2) {
     for (let i = 0; i < particles.length; i += 3) {
       for (let j = i + 1; j < Math.min(i + 4, particles.length); j++) {
@@ -348,12 +536,13 @@ function loop() {
       }
     }
   }
-  requestAnimationFrame(loop);
+  if (!reducedMotion) requestAnimationFrame(loop);
 }
 for (let i = 0; i < 40; i++) particles.push(new P());
 updateParticles();
 loop();
 render();
+save();
 </script>
 </body>
 </html>
